@@ -1,0 +1,28 @@
+
+cmake_minimum_required(VERSION 3.16)
+
+project(CS360Project LANGUAGES C CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+add_library(sqlite3 STATIC sqlite3.c)
+
+target_include_directories(sqlite3 PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}
+)
+
+add_executable(workshop
+    main.cpp
+    Database.cpp
+    Scheduler.cpp
+    Menu.cpp
+    Reports.cpp
+    Tests.cpp
+)
+
+target_link_libraries(workshop PRIVATE sqlite3)
+
+enable_testing()
+
+add_test(NAME scheduler_tests COMMAND workshop --test)
